@@ -1,0 +1,17 @@
+# Build outputs
+.gradle/
+build/
+app/build/
+captures/
+
+# Local SDK path (machine-specific)
+local.properties
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Keystores (never commit signing keys)
+*.jks
+*.keystore
