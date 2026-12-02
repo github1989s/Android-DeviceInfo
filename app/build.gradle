@@ -2,9 +2,27 @@ plugins {
     id 'com.android.application'
 }
 
+// Load signing config from keystore.properties (kept out of git). If it's
+// missing, the release build is produced unsigned so the project still builds.
+def keystorePropsFile = rootProject.file("keystore.properties")
+def hasKeystore = keystorePropsFile.exists()
+def keystoreProps = new Properties()
+if (hasKeystore) keystoreProps.load(new FileInputStream(keystorePropsFile))
+
 android {
     namespace 'com.pcinfo.deviceinfo'
     compileSdk 34
+
+    signingConfigs {
+        if (hasKeystore) {
+            release {
+                storeFile rootProject.file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
 
     defaultConfig {
         applicationId "com.pcinfo.deviceinfo"
@@ -17,6 +35,7 @@ android {
     buildTypes {
         release {
             minifyEnabled false
+            if (hasKeystore) signingConfig signingConfigs.release
         }
     }
     compileOptions {
