@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+
+    <!-- phone body (white, within the adaptive safe zone) -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M41,28 h26 a5,5 0 0 1 5,5 v42 a5,5 0 0 1 -5,5 h-26 a5,5 0 0 1 -5,-5 v-42 a5,5 0 0 1 5,-5 z" />
+
+    <!-- screen (light blue) -->
+    <path android:fillColor="#5AA0E6"
+        android:pathData="M44,34 h20 a2,2 0 0 1 2,2 v36 a2,2 0 0 1 -2,2 h-20 a2,2 0 0 1 -2,-2 v-36 a2,2 0 0 1 2,-2 z" />
+
+    <!-- info dot -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M54,43 m-3,0 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0 z" />
+
+    <!-- info stem -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M51.8,50 h4.4 a1,1 0 0 1 1,1 v13 a1,1 0 0 1 -1,1 h-4.4 a1,1 0 0 1 -1,-1 v-13 a1,1 0 0 1 1,-1 z" />
+</vector>
